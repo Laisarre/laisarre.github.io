@@ -123,7 +123,8 @@
         name: "Infinite Sudoku",
         icon: "icons/aquarium-puzzle.png",
         play: "https://play.google.com/store/apps/details?id=com.lifgaldur.aquariumpuzzle",
-        privacy: "https://laisarre.github.io/gdpr/InfiniteSudoku.html"
+        privacy: "https://laisarre.github.io/gdpr/InfiniteSudoku.html",
+        hidden: true // временно скрыта, уберите флаг чтобы снова показать
       }
       // { name:"Игра 2", icon:"icons/game2.png", play:"https://play.google.com/store/apps/details?id=...", privacy:"https://laisarre.github.io/gdpr/Game2.html" },
     ];
@@ -134,11 +135,13 @@
 
     function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+    const visibleGames = games.filter(g => !g.hidden);
+
     const grid = document.getElementById('grid');
-    if (!games.length){
+    if (!visibleGames.length){
       grid.innerHTML = '<div class="empty">Пока нет игр 🐟</div>';
     } else {
-      grid.innerHTML = games.map(g => `
+      grid.innerHTML = visibleGames.map(g => `
         <article class="card stitch">
           <div class="icon-wrap stitch">
             <img class="icon" src="${esc(g.icon)}" alt="${esc(g.name)}" onerror="this.style.visibility='hidden'">
