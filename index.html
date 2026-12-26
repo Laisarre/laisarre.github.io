@@ -90,7 +90,7 @@
   .play-btn:hover{filter:brightness(1.05); transform:translateY(-1px)}
   .play-btn svg{width:16px; height:16px; flex:0 0 auto}
 
-  .card-footer{margin-top:auto; width:100%; padding-top:16px; margin-top:18px}
+  .card-footer{margin-top:auto; width:100%; padding-top:16px; margin-top:18px; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px}
   .privacy-link{
     color:var(--muted); text-decoration:none; font-size:.85rem;
     border-bottom:2px dashed var(--thread); padding-bottom:2px;
@@ -121,12 +121,13 @@
       },
       {
         name: "Infinite Sudoku",
-        icon: "icons/aquarium-puzzle.png",
-        play: "https://play.google.com/store/apps/details?id=com.lifgaldur.aquariumpuzzle",
+        icon: "icons/infinite-sudoku.png",
+        play: "https://play.google.com/store/apps/details?id=com.lifgaldur.infinitesudoku",
         privacy: "https://laisarre.github.io/gdpr/InfiniteSudoku.html",
+        terms: "https://laisarre.github.io/gdpr/InfiniteSudoku_Terms.html",
         hidden: true // временно скрыта, уберите флаг чтобы снова показать
       }
-      // { name:"Игра 2", icon:"icons/game2.png", play:"https://play.google.com/store/apps/details?id=...", privacy:"https://laisarre.github.io/gdpr/Game2.html" },
+      // { name:"Игра 2", icon:"icons/game2.png", play:"https://play.google.com/store/apps/details?id=...", privacy:"https://laisarre.github.io/gdpr/Game2.html", terms:"https://laisarre.github.io/gdpr/Game2_Terms.html" /* terms необязателен */ },
     ];
     // ──────────────────────────────────────────────────────────────────
 
@@ -151,7 +152,8 @@
             ${playSvg}<span>Google Play</span>
           </a>
           <div class="card-footer">
-            <a class="privacy-link" href="${esc(g.privacy)}" target="_blank" rel="noopener">Privacy Policy</a>
+            <a class="privacy-link" href="${esc(g.privacy)}" target="_blank" rel="noopener">Privacy Policy</a>${g.terms ? `
+            <a class="privacy-link" href="${esc(g.terms)}" target="_blank" rel="noopener">Terms of Service</a>` : ''}
           </div>
         </article>
       `).join('');
